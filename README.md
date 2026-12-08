@@ -20,9 +20,9 @@ bun run test
 
 Nunca faças commit de `.env`. Só `.env.example` vai para o Git.
 
-## Pagamentos (Pagar)
+## Pagamentos (PaySuite)
 
-Variáveis: `PAGAR_API_KEY`, `PAGAR_SIGNING_SECRET`, `PAGAR_WEBHOOK_SECRET` (ver `.env.example`). No dashboard da Pagar regista o webhook `APP_URL/api/public/pagar/webhook` com os eventos `payment.succeeded` e `payment.failed`. Testa primeiro no ambiente TEST com os números da documentação (M-Pesa 840000001 sucesso, 840000002 falha; eMola 860000001 / 860000002).
+Variáveis: `PAYSUITE_API_TOKEN` e `SITE_URL` (ver `.env.example`). No painel da PaySuite regista o webhook `SITE_URL/api/public/paysuite/webhook`. O profissional paga na página da PaySuite e volta ao site; as moedas só entram depois de o servidor confirmar o pagamento junto da PaySuite com o token.
 
 ## Checklist de lançamento
 
@@ -34,7 +34,7 @@ Testes detalhados: `docs/TESTES.md` (automáticos, fluxos de ponta a ponta e pag
 - [ ] Variáveis da Vercel preenchidas (`.env.example`); `VITE_*` definidas antes do build
 - [ ] 4 fotografias em `public/images/`
 - [ ] Primeiro admin criado (PARTE 4 do SQL); aprovar um profissional de teste em /administracao
-- [ ] Pagar: webhook registado e pagamento de teste (ambiente TEST) a creditar moedas
+- [ ] PaySuite: token e SITE_URL na Vercel, webhook registado e um pagamento pequeno real a creditar moedas
 - [ ] Textos legais revistos por um responsável
 - [ ] Contactos em `src/features/tafeito/constants/contacts.ts` confirmados
 
